@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}{{ 'New' if mode=='create' else 'Edit' }} Category - Expense Tracker{% endblock %}
+{% block content %}
+<h1>{{ 'Add Category' if mode=='create' else 'Edit Category' }}</h1>
+<form method="post" class="form">
+  {{ form.hidden_tag() }}
+  <label>{{ form.name.label }} {{ form.name(size=32) }}</label>
+  {{ form.submit(class_="btn") }}
+</form>
+{% endblock %}

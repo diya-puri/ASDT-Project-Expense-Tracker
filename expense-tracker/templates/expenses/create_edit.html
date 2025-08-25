@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}{{ 'New' if mode=='create' else 'Edit' }} Expense - Expense Tracker{% endblock %}
+{% block content %}
+<h1>{{ 'Add Expense' if mode=='create' else 'Edit Expense' }}</h1>
+<form method="post" class="form">
+  {{ form.hidden_tag() }}
+  <label>{{ form.amount.label }} {{ form.amount(step="0.01") }}</label>
+  <label>{{ form.date.label }} {{ form.date() }}</label>
+  <label>{{ form.category.label }} {{ form.category() }}</label>
+  <label>{{ form.payment_method.label }} {{ form.payment_method() }}</label>
+  <label>{{ form.description.label }} {{ form.description(rows=3) }}</label>
+  {{ form.submit(class_="btn") }}
+</form>
+{% endblock %}
